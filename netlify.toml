@@ -188,6 +188,14 @@
   to = "https://gestao.norieco.com.br/slsestetica.html"
   status = 200
 [[redirects]]
+  from = "/hoteltapaua"
+  to = "https://gestao.norieco.com.br/hoteltapaua.html"
+  status = 200
+[[redirects]]
+  from = "/hoteltapaua/"
+  to = "https://gestao.norieco.com.br/hoteltapaua.html"
+  status = 200
+[[redirects]]
   from = "/:slug"
   to = "https://gestao.norieco.com.br/index.html"
   status = 200
