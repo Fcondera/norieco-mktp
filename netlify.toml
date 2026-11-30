@@ -196,6 +196,14 @@
   to = "https://gestao.norieco.com.br/hoteltapaua.html"
   status = 200
 [[redirects]]
+  from = "/hotel-aurora-demo"
+  to = "/aurora-demo/index.html"
+  status = 200
+[[redirects]]
+  from = "/hotel-aurora-demo/"
+  to = "/hotel-aurora-demo"
+  status = 301
+[[redirects]]
   from = "/:slug"
   to = "https://gestao.norieco.com.br/index.html"
   status = 200
