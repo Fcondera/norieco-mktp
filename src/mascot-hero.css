@@ -27,4 +27,3 @@
   .mh-copy>*{max-width:none}
 }
 .mh-copy>h1{max-width:760px}
-.eco-site .mh-hash{margin:0;font-size:clamp(15px,1.6vw,19px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-orange,#f97316)}

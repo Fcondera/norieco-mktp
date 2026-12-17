@@ -11,7 +11,6 @@ export function MascotHero() {
     <div className="mh-shade" aria-hidden="true" />
     <div className="mh-copy">
       <h1 id="mh-title">DoNorteHoje Gestão,<br />tudo para seu negócio</h1>
-      <p className="mh-hash">ContrateoNorte</p>
       <p className="mh-sub">Vendas, agenda, estoque, notas fiscais e inteligência artificial no mesmo painel.</p>
       <ul className="mh-tags" aria-label="Para quem é">
         {['Restaurantes', 'Mercados', 'Lojas', 'Hotéis', 'Salões', 'Quadras'].map(tag => <li key={tag}>{tag}</li>)}
