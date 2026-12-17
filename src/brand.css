@@ -14,3 +14,8 @@
 .eco-brand-mascot:hover img,.brand-mascot:hover img{transform:rotate(-6deg) scale(1.08)}
 .marketplace-site .header .brand.brand-mascot{width:auto}
 @media(max-width:650px){.eco-brand.eco-brand-mascot img,.brand.brand-mascot img{width:40px;height:40px}}
+/* Barra de navegação transparente sobre o hero (texto sempre claro, em qualquer tema) */
+.eco-christmas .eco-header{background:transparent;border-color:transparent}
+.eco-christmas .eco-header nav a{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.eco-christmas .eco-header nav a:hover{color:var(--brand-orange)}
+.eco-christmas .eco-header .eco-light-switch{background:rgba(5,24,30,.45);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}

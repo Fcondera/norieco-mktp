@@ -12,7 +12,6 @@ export function MascotHero() {
       fetchPriority="high" decoding="async" />
     <div className="mh-shade" aria-hidden="true" />
     <div className="mh-copy">
-      <p className="mh-kicker">Nori Gestão</p>
       <h1 id="mh-title">Seu negócio inteiro.<br />Do balcão ao Amazonas.</h1>
       <p className="mh-sub">Vendas, agenda, estoque, notas fiscais e inteligência artificial no mesmo painel.</p>
       <ul className="mh-tags" aria-label="Para quem é">

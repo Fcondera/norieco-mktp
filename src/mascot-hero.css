@@ -1,9 +1,8 @@
-.mh-hero{position:relative;overflow:hidden;min-height:clamp(540px,82vh,760px);display:flex;align-items:center;isolation:isolate;background:#071f27}
+.mh-hero{margin-top:-88px;padding-top:88px;position:relative;overflow:hidden;min-height:clamp(560px,82vh,780px);display:flex;align-items:center;isolation:isolate;background:#071f27}
 .mh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 0%;z-index:-2;animation:mh-drift 28s ease-in-out infinite alternate;transform-origin:62% 0%}
-.mh-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,24,30,.9) 0%,rgba(5,24,30,.66) 36%,rgba(5,24,30,.12) 66%,transparent 100%),linear-gradient(0deg,rgba(5,24,30,.55),transparent 28%)}
+.mh-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,24,30,.55),transparent 150px),linear-gradient(90deg,rgba(5,24,30,.9) 0%,rgba(5,24,30,.66) 36%,rgba(5,24,30,.12) 66%,transparent 100%),linear-gradient(0deg,rgba(5,24,30,.55),transparent 28%)}
 .mh-copy{width:100%;max-width:1240px;margin:0 auto;padding:80px 48px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .mh-copy>*{max-width:600px}
-.mh-kicker{margin:0;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--brand-orange,#f97316)}
 .mh-copy h1{margin:0;font-size:clamp(36px,4.7vw,60px);line-height:1.04;letter-spacing:-2px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .eco-site .mh-sub{margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:#e4f2f4}
 .mh-tags{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -20,9 +19,9 @@
 }
 @media(prefers-reduced-motion:reduce){.mh-bg{animation:none}}
 @media(max-width:760px){
-  .mh-hero{min-height:0;padding-top:300px;background:#071f27}
-  .mh-bg{bottom:auto;height:470px;object-position:68% 22%}
-  .mh-shade{background:linear-gradient(180deg,rgba(5,24,30,.35) 0,transparent 90px,transparent 220px,#071f27 468px)}
+  .mh-hero{min-height:0;margin-top:-78px;padding-top:370px;background:#071f27}
+  .mh-bg{bottom:auto;height:548px;object-position:68% 22%}
+  .mh-shade{background:linear-gradient(180deg,rgba(5,24,30,.55) 0,transparent 120px,transparent 300px,#071f27 546px)}
   .mh-copy{padding:20px 22px 40px}
   .mh-copy h1{font-size:clamp(32px,9.4vw,40px);letter-spacing:-1.2px}
   .mh-copy>*{max-width:none}
