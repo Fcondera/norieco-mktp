@@ -4,10 +4,9 @@ import { createRoot } from "react-dom/client";
 import { Provider, useApp } from "./state";
 import { Link, usePath, useLocation, navigate } from "./lib/router";
 import { Landing } from "./landing";
-import { ChristmasLights } from './christmas-season';
 import {useSiteTheme, ThemeToggle} from './site-theme';
 import { MarketplaceHelp } from "./marketplace-footer";
-import { Home, BusinessPage, CartPage, Checkout } from "./public-pages";
+import { BusinessPage, CartPage, Checkout } from "./public-pages";
 import { Login, AuthCallback, ProfileForm, Account } from "./account-pages";
 import { Administration } from "./business-pages";
 import { StarterAccess } from "./starter-access";
@@ -23,6 +22,12 @@ import "./marketplace-season.css";
 import "./category-tiles.css";
 import "./christmas-details.css";
 import "./brand.css";
+const MARKETPLACE_OFICIAL = "https://www.manacahoje.com.br/";
+// A vitrine antiga saiu do ar: quem chega nela vai para o marketplace oficial.
+function RedirectToMarketplaceOficial() {
+  useEffect(() => { window.location.replace(MARKETPLACE_OFICIAL); }, []);
+  return <main className="container"><p>Levando você ao marketplace oficial… Se não abrir, acesse <a href={MARKETPLACE_OFICIAL}>manacahoje.com.br</a>.</p></main>;
+}
 function Site() {
   const path = useLocation().split("?")[0];
   const storeSlug = publicStoreSlug(path);
@@ -34,6 +39,7 @@ function Site() {
       dispatchEvent(new PopStateEvent("popstate"));
     }
   }, [path]);
+  if (["/marketplace", "/marketplace/", "/marktplace", "/markrplace"].includes(path)) return <RedirectToMarketplaceOficial />;
   if (path === "/equipamentos" || path === "/equipamentos/" || /^\/equipamentos\/pdv-completo(?:\/checkout)?\/?$/.test(path)) return <HardwarePage checkout={path.replace(/\/$/, "").endsWith("/checkout")} />;
   // The ecosystem account belongs to the existing Gestão PWA. Buyer details
   // remain secondary routes and never gate creating a store or using the PDV.
@@ -78,27 +84,12 @@ function App({publicSlug}:{publicSlug?:string|null}) {
   const pathWithQuery = usePath(),
     path = pathWithQuery.split("?")[0];
   const { user, profile, cart, total, authLoading } = useApp();
-  const [query, setQuery] = useState(""),
-    [city, changeCity] = useState(
-      () => localStorage.getItem("norieco-city") || "",
-    ),
-    [cityOpen, setCityOpen] = useState(false),
-    [cityDraft, setCityDraft] = useState(city);
   useEffect(() => {
-    document.title =
-      path === "/"
-        ? "NoriEco · Descubra o Amazonas"
-        : "NoriEco · Lojas, serviços e experiências";
+    document.title = "NoriEco · Lojas, serviços e experiências";
     document.getElementById("main")?.focus({ preventScroll: true });
   }, [path]);
-  const search = (value: string) => {
-    setQuery(value);
-    if (path !== "/") navigate("/");
-  };
   let page: React.ReactNode;
   if (publicSlug) page = <BusinessPage key={publicSlug} slug={publicSlug} />;
-  else if (path === "/")
-    page = <Home query={query} city={city} />;
   else if (path.startsWith("/loja/"))
     page = (
       <BusinessPage
@@ -152,37 +143,17 @@ function App({publicSlug}:{publicSlug?:string|null}) {
     );
   return (
     <div className="marketplace-site" data-theme={theme}>
-      {path==='/' && !publicSlug && <ChristmasLights/>}
       <a className="skip-link" href="#main">
         Pular para o conteúdo
       </a>
       <header className="header">
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label="NoriEco início">
+          <a className="brand" href="/" aria-label="NoriEco início">
             <img src={`${import.meta.env.BASE_URL}nori-logo-official.png`} alt="" />
             <strong>
               Nori<span>Eco</span>
             </strong>
-          </Link>
-          <label className="header-search">
-            <Icon name="search" size={18} />
-            <span className="sr-only">Buscar no marketplace</span>
-            <input
-              placeholder="O que você procura?"
-              value={query}
-              onChange={(e) => search(e.target.value)}
-              maxLength={100}
-            />
-          </label>
-          <button
-            className="city-button"
-            onClick={() => { setCityDraft(city); setCityOpen((v) => !v); }}
-            aria-expanded={cityOpen}
-          >
-            <Icon name="pin" size={18} />
-            <span>{city || "Todo o Amazonas"}</span>
-            <span aria-hidden="true">⌄</span>
-          </button>
+          </a>
           <ThemeToggle theme={theme} toggle={toggle}/>
           <ManagementLink className="header-login" ariaLabel="Acessar Nori Gestão">
             {safeImage(profile?.avatar_url || "") ? (
@@ -206,51 +177,7 @@ function App({publicSlug}:{publicSlug?:string|null}) {
             )}
           </Link>
         </div>
-        {cityOpen && (
-          <form
-            className="city-picker"
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                setCityOpen(false);
-                document.querySelector<HTMLButtonElement>('.city-button')?.focus();
-              }
-            }}
-            onSubmit={(e) => {
-              e.preventDefault();
-              changeCity(cityDraft.trim());
-              localStorage.setItem("norieco-city", cityDraft.trim());
-              setCityOpen(false);
-            }}
-          >
-            <label className="field">
-              <span>Cidade no Amazonas</span>
-              <input
-                autoFocus
-                value={cityDraft}
-                onChange={(e) => setCityDraft(e.target.value)}
-                placeholder="Ex.: Manaus, Manacapuru, Tefé"
-                maxLength={80}
-              />
-            </label>
-            <div className="actions">
-              <button
-                type="button"
-                className="button secondary"
-                onClick={() => {
-                  setCityDraft("");
-                  changeCity("");
-                  localStorage.setItem("norieco-city", "");
-                  setCityOpen(false);
-                  document.querySelector<HTMLButtonElement>('.city-button')?.focus();
-                }}
-              >
-                Todo o Amazonas
-              </button>
-              <button className="button primary">Aplicar</button>
-            </div>
-          </form>
-        )}
-      </header>
+            </header>
       <main id="main" tabIndex={-1} className="container">
         {page}
       </main>

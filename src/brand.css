@@ -5,3 +5,7 @@
 /* Botões principais do marketplace e das áreas internas: laranja da marca */
 .primary{background:var(--brand-orange);color:var(--brand-petrol-dark)}
 .primary:hover:not(:disabled){background:var(--brand-orange-hover)}
+/* Cabeçalho das páginas de loja: só marca, tema, conta e carrinho (a busca e a cidade da vitrine antiga saíram) */
+.marketplace-site .header .header-inner{display:flex;align-items:center;gap:12px}
+.marketplace-site .header .brand{margin-right:auto}
+.marketplace-site .header .brand strong span{color:var(--brand-orange)}

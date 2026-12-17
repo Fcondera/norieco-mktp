@@ -265,20 +265,8 @@ try {
     assert.equal(await page.locator('.eco-solutions a[href="https://www.manacahoje.com.br/"]').count(), 1);
     assert.equal(await page.locator('.eco-header a[href="https://www.manacahoje.com.br/"]').count(), 1);
     assert.equal(await page.locator('.eco-site').getByText(/Controle de ponto|NoriEco Sites|Sites e landing pages/).count(), 0);
-    await page.goto(new URL("/marketplace", page.url()).href);
-    assert.equal(new URL(page.url()).pathname, "/marketplace");
-    await page.getByRole("heading", { name: "Categorias", level: 1, exact: true }).waitFor();
-    await page
-      .getByRole("link", { name: /Restaurante de teste/ })
-      .first()
-      .waitFor();
-    await noOverflow(page, `home ${width}`);
-    await page.getByRole("heading", {name:"Em destaque",exact:true}).waitFor();
-    assert.equal(await page.locator('.business-card .verified').count(),0,'PDV listing received documentary badge');
-    await page.getByRole("heading", {name:"Top 3 vendedores",exact:true}).waitFor();
-    await page.getByRole("heading", {name:"Melhores lojas",exact:true}).waitFor();
-    assert.equal(await page.locator('.mkt-rank-card').count(),2);
-    assert.equal(await page.locator('.marketplace-footer, .bottom-nav').count(),0);
+    await page.goto(new URL("/ajuda", page.url()).href);
+    await noOverflow(page, `ajuda-topo ${width}`);
     const accountIcon = page.locator(".header").getByRole("link", {name: "Acessar Nori Gestão", exact: true});
     assert.equal(await accountIcon.isVisible(), true, "Ícone da conta oculto no celular");
     const accountBox = await accountIcon.boundingBox();
@@ -290,17 +278,9 @@ try {
     await page.getByRole("heading", {name: "Nori Gestao inicial"}).waitFor();
     assert.equal(new URL(page.url()).origin, "https://gestao.norieco.com.br");
     assert.equal(new URL(page.url()).pathname, "/inicio");
-    await page.goto(base);
-    await page.getByRole("heading", {name:"Top 3 vendedores",exact:true}).waitFor();
-    await noOverflow(page, `rankings ${width}`);
-    await page.screenshot({
-      path: `test-results/home-${width}.png`,
-      fullPage: true,
-    });
     await page.goto(base + '/ajuda');
     await page.getByRole('heading',{name:'Compre perto. Entenda cada etapa.'}).waitFor();
     await noOverflow(page, `ajuda ${width}`);
-    await page.goto(base);
     await page.goto(base + '/conta');
     await page.getByRole('heading', {name:'Nori Gestao inicial'}).waitFor();
     assert.equal(new URL(page.url()).origin, 'https://gestao.norieco.com.br');
@@ -322,27 +302,7 @@ try {
       );
       await noOverflow(page, `visitante ${route} ${width}`);
     }
-    await page.goto(base);
-    await page
-      .getByPlaceholder("Buscar lojas, produtos ou serviços")
-      .fill("Serviço");
-    await page
-      .getByRole("heading", { name: "Resultados para “Serviço”" })
-      .waitFor();
-    await page
-      .getByRole("link", { name: /Serviço de teste/ })
-      .first()
-      .waitFor();
-    await page.getByPlaceholder("Buscar lojas, produtos ou serviços").fill("");
-    await page.getByRole('button',{name:'Ver todas categorias',exact:true}).click();
-    await page.getByRole("button", { name: "Serviços", exact: true }).click();
-    await page
-      .getByRole("heading", { name: "Serviços", exact: true })
-      .waitFor();
-    await page
-      .getByRole("link", { name: /Serviço de teste/ })
-      .first()
-      .click();
+    await page.goto(`${base}/loja/${standard.slug}`);
     await page
       .getByRole("button", { name: "Falar no WhatsApp", exact: true })
       .waitFor();
@@ -502,23 +462,6 @@ try {
   const c3 = await browser.newContext(),
     p3 = await c3.newPage();
   await mock(p3, { fail: true });
-  await p3.goto(base);
-  await p3.getByRole("alert").waitFor();
-  await p3.getByPlaceholder('Buscar lojas, produtos ou serviços').fill('Restaurante');
-  await p3.getByRole('alert').waitFor();
-  await p3.route('**/rest/v1/rpc/marketplace_search',route=>route.fulfill({json:[business]}));
-  await p3.getByRole('button',{name:'Tentar novamente'}).click();
-  await p3.getByRole('link',{name:/Restaurante de teste/}).first().waitFor();
-  assert.equal(await p3.getByPlaceholder('Buscar lojas, produtos ou serviços').inputValue(),'Restaurante');
-  await p3.getByPlaceholder('Buscar lojas, produtos ou serviços').press('Enter');
-  await p3.waitForFunction(()=>document.getElementById('resultados').getBoundingClientRect().top<200);
-  await p3.locator('.city-button').click();
-  await p3.getByLabel('Cidade no Amazonas').fill('Manaus');
-  await p3.getByRole('button',{name:'Aplicar',exact:true}).click();
-  await p3.locator('.city-button').click();
-  await p3.getByRole('button',{name:'Todo o Amazonas',exact:true}).click();
-  assert.equal(await p3.evaluate(()=>localStorage.getItem('norieco-city')),'');
-  assert.equal(await p3.locator('.city-picker').count(),0);
   await p3.route('**/rest/v1/rpc/marketplace_business',route=>route.fulfill({status:503,json:{message:'temporarily unavailable'}}));
   await p3.goto(base+'/loja/'+business.slug);
   await p3.getByRole('alert').waitFor();
@@ -528,29 +471,6 @@ try {
   assert.equal(await p3.title(),business.name+' · NoriEco');
   assert.equal(await p3.locator('.profile-cover').count(),0,'Capa vazia ocupou espaço no perfil');
   await c3.close();
-  const c4 = await browser.newContext({
-      viewport: { width: 320, height: 844 },
-    }),
-    p4 = await c4.newPage();
-  await mock(p4, { empty: true });
-  await p4.goto(base);
-  await p4
-    .getByRole("heading", {
-      name: "Ainda não há empresas publicadas nesta seleção",
-    })
-    .waitFor();
-  assert.equal(
-    await p4.locator(".empty").count(),
-    1,
-    "Home repetiu mensagens de lista vazia",
-  );
-  await noOverflow(p4, "home vazia em 320 px");
-  await p4
-    .getByRole("link", { name: "Cadastrar minha empresa", exact: true })
-    .click();
-  await p4.getByRole("heading", { name: "Nori Gestao inicial" }).waitFor();
-  assert.equal(new URL(p4.url()).hostname,"gestao.norieco.com.br");
-  await c4.close();
   console.log(
     "OK: desktop 1440, mobile 390/320, filtros, perfis padrão, carrinho persistente, acesso, onboarding, checkout e erros. Login Google real exige conta interativa.",
   );

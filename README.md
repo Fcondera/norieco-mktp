@@ -4,22 +4,18 @@ Fonte oficial: https://github.com/Fcondera/norieco-mktp
 
 Marketplace público do Amazonas em React/TypeScript/Vite, Node 24. Gestão/PDV e catálogos permanecem no repositório `vendapeixe`. Navegação e carrinho públicos; login ao comprar ou vender.
 
+## Marketplace
+
+A vitrine antiga (home, categorias, ranking e busca) saiu do ar: o marketplace oficial é
+https://www.manacahoje.com.br/. `/marketplace` redireciona para lá e os links da página
+institucional apontam para ele. As páginas das lojas, o carrinho, o login e o painel
+continuam neste projeto até as lojas serem migradas.
+
 ## Identidade visual
 
 A marca usa laranja e azul-petróleo (cores de botões em `src/brand.css`). A página
-institucional não tem mais enfeites de Natal nem faixa de Black Friday; o marketplace
-ainda mantém alguns enfeites de Natal (árvore em Categorias e saudação no rodapé).
-Os componentes de Halloween não são mais carregados pelas páginas. A preferência
-claro/escuro continua compartilhada. O marketplace começa diretamente nas categorias,
-com pesquisa pelo cabeçalho.
-
-Estilos: `src/christmas-theme.css`, `src/christmas-details.css` e
-`src/marketplace-season.css`. Ilustração: `public/christmas/marketplace-scene.svg`.
-As três artes comerciais existentes no carrossel foram preservadas.
-
-O marketplace não exibe rodapé de informações nem navegação fixa inferior.
-A busca, o acesso à gestão e o carrinho continuam no cabeçalho. As rotas de
-ajuda, termos e privacidade continuam disponíveis; o rodapé institucional é separado.
+institucional não tem enfeites de Natal nem faixa de Black Friday. Os componentes de
+Halloween não são mais carregados pelas páginas. A preferência claro/escuro é compartilhada.
 
 ## Divisão de endereços
 
