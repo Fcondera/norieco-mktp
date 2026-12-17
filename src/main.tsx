@@ -14,6 +14,7 @@ import { ManagementLink } from "./management-link";
 import {publicStoreSlug} from './lib/store-path.mjs';
 import { Empty, Icon, Loading } from "./ui";
 import { brl, contactLink, safeImage } from "./lib/core.mjs";
+import "@fontsource-variable/inter";
 import "./styles.css";
 import "./landing.css";
 import "./marketplace-home.css";

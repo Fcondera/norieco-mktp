@@ -19,3 +19,10 @@
 .eco-christmas .eco-header nav a{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 .eco-christmas .eco-header nav a:hover{color:var(--brand-orange)}
 .eco-christmas .eco-header .eco-light-switch{background:rgba(5,24,30,.45);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
+
+/* Tipografia: Inter (sem cantos arredondados), hospedada no próprio site */
+:root{--font-ui:"Inter Variable",Inter,"Segoe UI",Roboto,Arial,sans-serif}
+html,body,button,input,select,textarea,.eco-site,.eco-site *,.marketplace-site,.marketplace-site *{font-family:var(--font-ui)}
+body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.eco-site h1,.eco-site h2,.marketplace-site h1,.marketplace-site h2{letter-spacing:-.03em}
+.eco-site h3,.marketplace-site h3{letter-spacing:-.015em}
