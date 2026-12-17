@@ -20,7 +20,7 @@ export function Landing() {
       <nav aria-label="Navegação institucional"><a href="#solucoes">Soluções</a><a href="#como-funciona">Como começar</a><ManagementLink>Acessar gestão ↗</ManagementLink></nav>
       <div className="eco-header-actions">
         <ThemeToggle theme={theme} toggle={toggle}/>
-        <Link href="/marketplace" className="eco-button eco-small">Marketplace <Icon name="arrow" size={16} /></Link>
+        <a href="https://www.manacahoje.com.br/" target="_blank" rel="noopener noreferrer" className="eco-button eco-small">Marketplace <Icon name="arrow" size={16} /></a>
       </div>
     </header>
     <main id="eco-main">
@@ -39,6 +39,6 @@ export function Landing() {
         <div className="eco-plan-price"><p><strong>R$ 197</strong><span>/mês</span></p><span>15 dias grátis. A contratação é feita por você.</span><ManagementLink className="eco-button">Criar minha loja <Icon name="arrow" size={18} /></ManagementLink><a className="eco-plan-help" href={contact()} target="_blank" rel="noopener noreferrer">Ficou com dúvida? Fale com a gente ↗</a></div>
       </section>
     </main>
-    <footer className="eco-footer"><div><a className="eco-brand" href="/">Nori<span>Eco</span></a><p>Seu negócio conectado. Do balcão ao Amazonas.</p></div><nav aria-label="Rodapé institucional"><Link href="/marketplace">Marketplace</Link><ManagementLink>Nori Gestão</ManagementLink><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos</Link><a href={contact()} target="_blank" rel="noopener noreferrer">Contato</a></nav><small>© {new Date().getFullYear()} NoriEco.</small></footer>
+    <footer className="eco-footer"><div><a className="eco-brand" href="/">Nori<span>Eco</span></a><p>Seu negócio conectado. Do balcão ao Amazonas.</p></div><nav aria-label="Rodapé institucional"><a href="https://www.manacahoje.com.br/" target="_blank" rel="noopener noreferrer">Marketplace</a><ManagementLink>Nori Gestão</ManagementLink><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos</Link><a href={contact()} target="_blank" rel="noopener noreferrer">Contato</a></nav><small>© {new Date().getFullYear()} NoriEco.</small></footer>
   </div>;
 }

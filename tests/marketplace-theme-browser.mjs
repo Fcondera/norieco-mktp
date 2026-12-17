@@ -11,7 +11,7 @@ try {
   await page.route('**/rest/v1/rpc/marketplace_search',r=>r.fulfill({json:[]}));
   await page.goto(process.env.TEST_BASE_URL || 'http://127.0.0.1:5174');
   await page.getByRole('button',{name:'Acender as luzes'}).click();
-  await page.locator('.eco-header').getByRole('link',{name:'Marketplace',exact:true}).click();
+  await page.goto((process.env.TEST_BASE_URL || 'http://127.0.0.1:5174') + '/marketplace');
   await page.locator('.marketplace-site[data-theme=light]').waitFor();
   assert.equal(await page.locator('.mkt-hero, .black-friday-banner').count(),0);
   await page.getByRole('heading',{name:'Categorias',level:1,exact:true}).waitFor();

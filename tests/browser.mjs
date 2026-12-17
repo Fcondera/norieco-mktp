@@ -262,9 +262,10 @@ try {
     for (const name of ["Nori Gestão", "Catálogo online", "Marketplace regional"])
       await page.getByRole("heading", { name, exact: true }).waitFor();
     assert.equal(await page.locator('.eco-solutions a[href^="https://wa.me/"]').count(), 2);
-    assert.equal(await page.locator('.eco-solutions a[href="/marketplace"]').count(), 1);
+    assert.equal(await page.locator('.eco-solutions a[href="https://www.manacahoje.com.br/"]').count(), 1);
+    assert.equal(await page.locator('.eco-header a[href="https://www.manacahoje.com.br/"]').count(), 1);
     assert.equal(await page.locator('.eco-site').getByText(/Controle de ponto|NoriEco Sites|Sites e landing pages/).count(), 0);
-    await page.locator(".eco-header").getByRole("link", {name: "Marketplace", exact: true}).click();
+    await page.goto(new URL("/marketplace", page.url()).href);
     assert.equal(new URL(page.url()).pathname, "/marketplace");
     await page.getByRole("heading", { name: "Categorias", level: 1, exact: true }).waitFor();
     await page

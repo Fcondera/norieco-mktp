@@ -46,14 +46,14 @@ export function SolutionsEcosystem() {
   const solutions = [
     { name: 'Gestão', description: 'Vendas, mesas, cozinha e estoque no mesmo painel. Mais controle para você, menos correria para a equipe.', cta: 'Conhecer o sistema', message: 'o Nori Gestão', illustration: <ProductRender asset="gestao-nori" kind="pos" /> },
     { name: 'Catálogo online', description: 'Sua marca, seu cardápio e um link para compartilhar. Os pedidos chegam direto ao seu painel.', cta: 'Conhecer o catálogo', message: 'o catálogo online', illustration: <ProductRender asset="catalogo-nori" kind="phone" /> },
-    { name: 'Marketplace regional', description: 'Um lugar para descobrir lojas e serviços do Amazonas. Encontre uma empresa e conheça o catálogo dela.', cta: 'Explorar marketplace', href: '/marketplace', illustration: <ProductRender asset="marketplace-brasil-nori" kind="map" /> },
+    { name: 'Marketplace regional', description: 'Um lugar para descobrir lojas e serviços do Amazonas. Encontre uma empresa e conheça o catálogo dela.', cta: 'Explorar marketplace', href: 'https://www.manacahoje.com.br/', illustration: <ProductRender asset="marketplace-brasil-nori" kind="map" /> },
   ];
   return <div className="ecosystem-solutions" ref={section}>
     <div className="eco-products eco-solutions ecosystem-cards">
       {solutions.map((solution, index) => <article className="eco-product eco-market ecosystem-card" key={solution.name} style={{ '--card-order': index } as CSSProperties} onPointerMove={tilt} onPointerLeave={reset}>
         <div className="ecosystem-illustration" aria-hidden="true"><div className="ecosystem-perspective">{solution.illustration}</div></div>
         <h3>{solution.name}</h3><p>{solution.description}</p>
-        {solution.href ? <Link className="eco-product-link" href={solution.href}>{solution.cta}<span aria-hidden="true">→</span></Link> : <a className="eco-product-link" href={contactLink(phone, `Olá! Quero conhecer ${solution.message}.`)} target="_blank" rel="noopener noreferrer">{solution.cta}<span aria-hidden="true">→</span></a>}
+        {solution.href ? (solution.href.startsWith('http') ? <a className="eco-product-link" href={solution.href} target="_blank" rel="noopener noreferrer">{solution.cta}<span aria-hidden="true">→</span></a> : <Link className="eco-product-link" href={solution.href}>{solution.cta}<span aria-hidden="true">→</span></Link>) : <a className="eco-product-link" href={contactLink(phone, `Olá! Quero conhecer ${solution.message}.`)} target="_blank" rel="noopener noreferrer">{solution.cta}<span aria-hidden="true">→</span></a>}
       </article>)}
     </div>
     <svg className="ecosystem-connections" viewBox="0 0 1144 116" preserveAspectRatio="none" aria-hidden="true" focusable="false">
