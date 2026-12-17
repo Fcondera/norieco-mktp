@@ -177,3 +177,27 @@
 .bs-icon3d{position:relative;width:124px;height:124px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.3));animation:bs-float 4.6s ease-in-out infinite;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .bs-segment:nth-child(2n) .bs-icon3d{animation-delay:-1.4s}.bs-segment:nth-child(3n) .bs-icon3d{animation-delay:-2.8s}
 .bs-segment:hover .bs-icon3d{transform:scale(1.12) rotate(-4deg)}
+
+/* Cores por cartão (seção "Mais que um sistema de vendas") */
+.bs-ai-card{--c:#b58cff;--bs-b:#4cc3d4}
+.bs-fiscal-card{--c:#ffc34d;--bs-b:#ff9a4d}
+.bs-card.f-pdv{--c:#ff9a4d;--bs-b:#4cc3d4}
+.bs-card.f-agenda{--c:#ff6fa0;--bs-b:#4cc3d4}
+.bs-card.f-stock{--c:#3fc9a6;--bs-b:#ffc34d}
+.bs-card.f-cat{--c:#ff7a59;--bs-b:#ffc34d}
+.bs-card.f-report{--c:#4cc3d4;--bs-b:#ff9a4d}
+.bs-card.f-team{--c:#7aa2ff;--bs-b:#ff9a4d}
+.eco-christmas[data-theme=light] .bs-ai-card{--c:#7b4fd6;--bs-b:#0e5566}
+.eco-christmas[data-theme=light] .bs-fiscal-card{--c:#d98e00;--bs-b:#f97316}
+.eco-christmas[data-theme=light] .bs-card.f-pdv{--c:#f97316;--bs-b:#0e5566}
+.eco-christmas[data-theme=light] .bs-card.f-agenda{--c:#e0407f;--bs-b:#0e5566}
+.eco-christmas[data-theme=light] .bs-card.f-stock{--c:#14907a;--bs-b:#d98e00}
+.eco-christmas[data-theme=light] .bs-card.f-cat{--c:#e8502e;--bs-b:#d98e00}
+.eco-christmas[data-theme=light] .bs-card.f-report{--c:#0e7f93;--bs-b:#f97316}
+.eco-christmas[data-theme=light] .bs-card.f-team{--c:#3b6fe0;--bs-b:#f97316}
+.bs-ai-card,.bs-fiscal-card,.bs-card.bs-feature{--bs-a:var(--c);border-color:color-mix(in srgb,var(--c) 38%,var(--border));background:linear-gradient(155deg,color-mix(in srgb,var(--c) 17%,var(--eco-panel)) 0%,var(--eco-panel) 64%);--bs-mock:color-mix(in srgb,var(--c) 9%,color-mix(in srgb,var(--eco-bg) 60%,var(--eco-panel)))}
+.eco-christmas[data-theme=light] .bs-ai-card,.eco-christmas[data-theme=light] .bs-fiscal-card,.eco-christmas[data-theme=light] .bs-card.bs-feature{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 14%,#fff) 0%,#fff 64%);--bs-mock:color-mix(in srgb,var(--c) 8%,#fff)}
+.bs-ai-card::after,.bs-fiscal-card::after,.bs-card.bs-feature::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.bs-feature:hover,.bs-ai-card:hover,.bs-fiscal-card:hover{border-color:var(--c)}
+.bs-card.bs-feature h3{color:var(--eco-ink)}
+.bs-fiscal-card .eco-product-link,.bs-ai-card .eco-product-link{color:var(--c)}
