@@ -170,3 +170,10 @@
 @media(max-width:1100px){.bs-segments{grid-template-columns:repeat(2,minmax(0,1fr))}.bs-ai-card{grid-column:span 6}.bs-fiscal-card{grid-column:span 6;display:grid;grid-template-columns:200px 1fr;column-gap:22px;align-items:center}.bs-fiscal-card .bs-receipt-wrap{grid-row:span 4}.bs-feature{grid-column:span 3}}
 @media(max-width:760px){.bs-section{padding-top:48px}.bs-bento{grid-template-columns:minmax(0,1fr)}.bs-ai-card,.bs-fiscal-card,.bs-feature{grid-column:auto}.bs-ai-card{flex-direction:column;padding:22px}.bs-chat{flex:none;width:100%;min-height:0}.bs-fiscal-card{display:flex}.bs-segments{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.bs-section *{animation:none!important;transition:none!important}.bs-reveal{opacity:1;transform:none}.steam{opacity:.4}.bs-stamp,.bs-msg,.bs-chips i,.bs-ok,.bs-trend-dot,.bs-pdv-row,.bs-pdv-total em{opacity:1}.bs-scan,.bs-toast{display:none}.bs-trend{stroke-dashoffset:0}}
+
+/* Ícones 3D dos segmentos */
+.bs-art{position:relative}
+.bs-art::before{content:"";position:absolute;width:116px;height:116px;border-radius:50%;background:color-mix(in srgb,var(--sa) 18%,transparent);filter:blur(1px)}
+.bs-icon3d{position:relative;width:124px;height:124px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.3));animation:bs-float 4.6s ease-in-out infinite;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bs-segment:nth-child(2n) .bs-icon3d{animation-delay:-1.4s}.bs-segment:nth-child(3n) .bs-icon3d{animation-delay:-2.8s}
+.bs-segment:hover .bs-icon3d{transform:scale(1.12) rotate(-4deg)}

@@ -6,7 +6,7 @@ import './business-solutions.css';
 /**
  * Recursos e segmentos da página institucional.
  * Tudo aqui é ilustração própria em SVG/CSS (sem biblioteca de ícones): os recursos
- * são mini-telas animadas e cada segmento tem um objeto desenhado à mão.
+ * são mini-telas animadas e cada segmento usa um ícone 3D (public/icones).
  * O que ainda não está liberado aparece com o selo "Em breve".
  */
 
@@ -110,81 +110,16 @@ function TeamMock() {
   </div>;
 }
 
-/* ───────────── Ilustrações dos segmentos ───────────── */
-
-const Cloche = () => <svg viewBox="0 0 120 110" aria-hidden="true">
-  <circle className="blob" cx="60" cy="56" r="46" />
-  <path className="steam st1" d="M44 30c-5-5 4-8-1-14" /><path className="steam st2" d="M60 28c-5-6 4-9-1-16" /><path className="steam st3" d="M76 30c-5-5 4-8-1-14" />
-  <path className="f-a" d="M22 78A38 38 0 0 1 98 78z" /><path d="M30 70A31 31 0 0 1 56 46" stroke="#fff" strokeOpacity=".3" strokeWidth="4" strokeLinecap="round" fill="none" />
-  <circle className="f-i" cx="60" cy="38" r="5" /><rect className="f-i" x="12" y="78" width="96" height="7" rx="3.500" /><ellipse className="f-b" cx="60" cy="92" rx="30" ry="4" opacity=".5" />
-</svg>;
-
-const FishTag = () => <svg viewBox="0 0 120 110" aria-hidden="true">
-  <circle className="blob" cx="60" cy="58" r="46" />
-  <g className="fishbob"><path className="f-b" d="M16 62Q42 36 76 58L100 42V82L76 66Q42 88 16 62z" /><path d="M30 56Q46 46 62 56" stroke="#fff" strokeOpacity=".3" strokeWidth="3" strokeLinecap="round" fill="none" /><circle className="f-d" cx="32" cy="60" r="3" /><path className="s-d" d="M46 52q-4 10 0 20" strokeWidth="3" strokeLinecap="round" fill="none" /></g>
-  <g className="swing" style={vars({ transformOrigin: '92px 10px' })}><path className="s-i" d="M92 10V26" strokeWidth="2" fill="none" /><rect className="f-a" x="80" y="26" width="24" height="26" rx="5" /><circle className="f-d" cx="92" cy="32" r="2.500" /><text x="92" y="47" textAnchor="middle" fontSize="10" fontWeight="800" fontFamily="Arial,sans-serif" className="f-d">R$</text></g>
-  <circle className="bub b1" cx="14" cy="38" r="3" /><circle className="bub b2" cx="24" cy="26" r="2" />
-</svg>;
-
-const Hanger = () => <svg viewBox="0 0 120 110" aria-hidden="true">
-  <circle className="blob" cx="60" cy="58" r="46" />
-  <g className="swing" style={vars({ transformOrigin: '60px 14px' })}>
-    <path className="s-i" d="M60 38v-6a6 6 0 1 0-6-6" strokeWidth="3" strokeLinecap="round" fill="none" />
-    <path className="f-a" d="M34 72l14-6q12 9 24 0l14 6 6 14-10 4-2-6v22H40V84l-2 6-10-4z" />
-    <path className="s-i" d="M60 38 22 66q-4 4 2 4h72q6 0 2-4z" strokeWidth="3.500" strokeLinejoin="round" fill="none" />
-    <path d="M48 82v18" stroke="#fff" strokeOpacity=".3" strokeWidth="3" strokeLinecap="round" />
-  </g>
-</svg>;
-
-const RoomKey = () => <svg viewBox="0 0 120 110" aria-hidden="true">
-  <circle className="blob" cx="60" cy="58" r="46" />
-  <path className="s-b" d="M70 30h36M98 30v10M106 30v8" strokeWidth="4" strokeLinecap="round" fill="none" />
-  <circle className="s-b" cx="60" cy="30" r="11" strokeWidth="5" fill="none" />
-  <g className="swing" style={vars({ transformOrigin: '60px 41px' })}>
-    <path className="s-i" d="M60 41v8" strokeWidth="2.500" fill="none" />
-    <rect className="f-a" x="38" y="49" width="44" height="54" rx="12" /><circle className="f-d" cx="60" cy="59" r="4" opacity=".7" />
-    <text x="60" y="90" textAnchor="middle" fontSize="19" fontWeight="800" fontFamily="Arial,sans-serif" className="f-d">204</text>
-  </g>
-</svg>;
-
-const Polish = () => <svg viewBox="0 0 120 110" aria-hidden="true">
-  <circle className="blob" cx="60" cy="58" r="46" />
-  <g className="polish"><rect className="f-b" x="49" y="12" width="22" height="34" rx="6" /><path d="M54 18v22" stroke="#fff" strokeOpacity=".3" strokeWidth="3" strokeLinecap="round" />
-    <rect className="f-i" x="53" y="44" width="14" height="12" /><rect className="f-a" x="36" y="54" width="48" height="48" rx="13" /><rect x="46" y="70" width="28" height="18" rx="4" fill="#fff" fillOpacity=".28" /></g>
-  <path className="f-a drop" d="M96 22q8 13 0 19-8-6 0-19z" />
-  <g className="twinkle"><path className="f-b" d="M22 36c.8 5 3 7.200 8 8-5 .8-7.200 3-8 8-.8-5-3-7.200-8-8 5-.8 7.200-3 8-8z" /></g>
-</svg>;
-
-const Stones = () => <svg viewBox="0 0 120 110" aria-hidden="true">
-  <circle className="blob" cx="60" cy="58" r="46" />
-  <ellipse className="ripple s-b" cx="60" cy="98" rx="38" ry="7" fill="none" strokeWidth="2" />
-  <g className="floaty"><ellipse className="f-b" cx="60" cy="90" rx="32" ry="10" /><ellipse className="f-a" cx="60" cy="73" rx="23" ry="9" /><ellipse className="f-i" cx="60" cy="59" rx="14" ry="7" />
-    <path className="f-b" d="M60 53Q58 30 38 24q-2 22 22 29z" /><path className="f-a" d="M60 53Q62 34 82 30q0 20-22 23z" /></g>
-</svg>;
-
-const Court = () => <svg viewBox="0 0 120 110" aria-hidden="true">
-  <circle className="blob" cx="60" cy="58" r="46" />
-  <rect className="f-b" opacity=".35" x="10" y="26" width="100" height="66" rx="7" />
-  <rect className="s-i" x="10" y="26" width="100" height="66" rx="7" strokeWidth="3" fill="none" />
-  <path className="s-i" d="M60 26v66M10 46h16v26H10M110 46H94v26h16" strokeWidth="2.500" fill="none" /><circle className="s-i" cx="60" cy="59" r="11" strokeWidth="2.500" fill="none" />
-  <g className="ballx"><g className="bally"><circle className="f-a" cx="18" cy="59" r="6" /><path className="s-d" d="M12.500 57q5.500 3 11 0" strokeWidth="1.500" fill="none" /></g></g>
-</svg>;
-
-const Puzzle = () => <svg viewBox="0 0 120 110" aria-hidden="true">
-  <circle className="dash spin s-a" cx="60" cy="56" r="40" fill="none" strokeWidth="3" strokeDasharray="4 9" strokeLinecap="round" />
-  <path className="f-a" d="M54 36h12v14h14v12H66v14H54V62H40V50h14z" />
-</svg>;
-
 /* ───────────── Dados ───────────── */
 
-const segments: { cls: string; art: ReactNode; title: string; text: string; tags: string[] }[] = [
-  { cls: 's1', art: <Cloche />, title: 'Restaurantes e lanchonetes', text: 'Mesas, comandas, cozinha e delivery no mesmo painel, sem papel correndo entre salão e cozinha.', tags: ['Mesas e comandas', 'Cozinha', 'Delivery'] },
-  { cls: 's2', art: <FishTag />, title: 'Mercados e peixarias', text: 'PDV ágil com leitor de código de barras, venda por peso, estoque e controle de fiados.', tags: ['Código de barras', 'Pesagem', 'Fiados'] },
-  { cls: 's3', art: <Hanger />, title: 'Lojas de roupa', text: 'Vendas no balcão, estoque, cadastro de clientes e um catálogo online para divulgar seus produtos.', tags: ['PDV', 'Estoque', 'Catálogo online'] },
-  { cls: 's4', art: <RoomKey />, title: 'Hotéis e pousadas', text: 'Página de reservas online e painel para acompanhar as reservas, sem depender de planilha.', tags: ['Reservas online', 'Painel de reservas'] },
-  { cls: 's5', art: <Polish />, title: 'Salões e manicures', text: 'Agenda online: a cliente escolhe o serviço e o horário, e você organiza o dia no painel.', tags: ['Agenda online', 'Serviços e horários', 'Clientes'] },
-  { cls: 's6', art: <Stones />, title: 'Clínicas de estética', text: 'Agendamento, cadastro de clientes e caixa para atender sem confusão de horários.', tags: ['Agendamento', 'Clientes', 'Caixa'] },
-  { cls: 's7', art: <Court />, title: 'Quadras esportivas', text: 'Agenda de quadras por horário, controle das reservas e caixa para o dia a dia da arena.', tags: ['Agenda de quadras', 'Reservas', 'Caixa'] },
+const segments: { cls: string; icon: string; title: string; text: string; tags: string[] }[] = [
+  { cls: 's1', icon: 'restaurantes', title: 'Restaurantes e lanchonetes', text: 'Mesas, comandas, cozinha e delivery no mesmo painel, sem papel correndo entre salão e cozinha.', tags: ['Mesas e comandas', 'Cozinha', 'Delivery'] },
+  { cls: 's2', icon: 'mercados', title: 'Mercados e peixarias', text: 'PDV ágil com leitor de código de barras, venda por peso, estoque e controle de fiados.', tags: ['Código de barras', 'Pesagem', 'Fiados'] },
+  { cls: 's3', icon: 'roupas', title: 'Lojas de roupa', text: 'Vendas no balcão, estoque, cadastro de clientes e um catálogo online para divulgar seus produtos.', tags: ['PDV', 'Estoque', 'Catálogo online'] },
+  { cls: 's4', icon: 'hoteis', title: 'Hotéis e pousadas', text: 'Página de reservas online e painel para acompanhar as reservas, sem depender de planilha.', tags: ['Reservas online', 'Painel de reservas'] },
+  { cls: 's5', icon: 'saloes', title: 'Salões e manicures', text: 'Agenda online: a cliente escolhe o serviço e o horário, e você organiza o dia no painel.', tags: ['Agenda online', 'Serviços e horários', 'Clientes'] },
+  { cls: 's6', icon: 'estetica', title: 'Clínicas de estética', text: 'Agendamento, cadastro de clientes e caixa para atender sem confusão de horários.', tags: ['Agendamento', 'Clientes', 'Caixa'] },
+  { cls: 's7', icon: 'quadras', title: 'Quadras esportivas', text: 'Agenda de quadras por horário, controle das reservas e caixa para o dia a dia da arena.', tags: ['Agenda de quadras', 'Reservas', 'Caixa'] },
 ];
 
 const features: { cls: string; mock: ReactNode; title: string; text: string }[] = [
@@ -269,14 +204,14 @@ export function BusinessSolutions() {
       </div>
       <div className="bs-segments">
         {segments.map(item => <a className={`bs-segment bs-spot bs-reveal ${item.cls}`} key={item.title} href={wa(`o Nori Gestão para ${item.title.toLowerCase()}`)} target="_blank" rel="noopener noreferrer">
-          <div className="bs-art">{item.art}</div>
+          <div className="bs-art"><img className="bs-icon3d" src={`${import.meta.env.BASE_URL}icones/${item.icon}.webp`} alt="" width="124" height="124" loading="lazy" decoding="async" /></div>
           <h3>{item.title}</h3>
           <p>{item.text}</p>
           <ul className="bs-tags">{item.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
           <span className="bs-segment-link">Quero para meu negócio<span aria-hidden="true">→</span></span>
         </a>)}
         <a className="bs-segment bs-spot bs-reveal bs-segment-other s8" href={wa('o Nori Gestão para o meu negócio')} target="_blank" rel="noopener noreferrer">
-          <div className="bs-art"><Puzzle /></div>
+          <div className="bs-art"><img className="bs-icon3d" src={`${import.meta.env.BASE_URL}icones/contato.webp`} alt="" width="124" height="124" loading="lazy" decoding="async" /></div>
           <h3>Seu negócio não está aqui?</h3>
           <p>Conte o que você faz. A gente mostra como o Nori Gestão se encaixa.</p>
           <span className="bs-segment-link">Falar com a equipe<span aria-hidden="true">→</span></span>
