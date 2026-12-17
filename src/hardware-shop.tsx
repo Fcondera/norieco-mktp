@@ -50,7 +50,6 @@ export function HardwareOfferCard() {
     <a className="hw-offer-card" href={product.path}>
       <div className="hw-offer-image"><ProductPhoto key={photos[0]?.src || 'empty'} photo={photos[0]} compact /></div>
       <div className="hw-offer-copy"><h3>PDV completo</h3><p>Computador Intel E7400, 4 GB de RAM, SSD de 120 GB, monitor, teclado, mouse e impressora.</p><span>Conhecer o kit <span aria-hidden="true">→</span></span></div>
-      <div className="hw-offer-price"><strong>{money(product.priceCents)}</strong><span>+ frete e taxas informados antes da compra</span></div>
     </a>
   </section>;
 }

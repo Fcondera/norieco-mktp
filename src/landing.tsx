@@ -33,12 +33,12 @@ export function Landing() {
       <BusinessSolutions />
       <HardwareOfferCard />
       <section id="como-funciona" className="eco-business eco-season-section">
-        <div><h2>Crie sua loja.<br />Conheça na prática.</h2><p>Entre no Nori Gestão, cadastre seus produtos e compartilhe seu catálogo. Teste por 15 dias, sem cartão para começar.</p><ManagementLink className="eco-button">Começar meu teste grátis <Icon name="arrow" size={18} /></ManagementLink></div>
+        <div><h2>Crie sua loja.<br />Conheça na prática.</h2><p>Entre no Nori Gestão, cadastre seus produtos e compartilhe seu catálogo.</p><ManagementLink className="eco-button">Criar minha loja <Icon name="arrow" size={18} /></ManagementLink></div>
         <ol className="eco-steps"><li><span>01</span><div><h3>Crie sua conta</h3><p>Entre com Google e cadastre sua empresa.</p></div></li><li><span>02</span><div><h3>Deixe a loja do seu jeito</h3><p>Adicione a logo, os produtos e os preços.</p></div></li><li><span>03</span><div><h3>Comece a vender</h3><p>Use o PDV e compartilhe o link do catálogo.</p></div></li></ol>
       </section>
       <section className="eco-plan eco-season-section" aria-labelledby="eco-plan-title">
         <div className="eco-plan-copy"><h2 id="eco-plan-title">Mais controle.<br />Sem complicar.</h2><p>PDV, catálogo online e todos os módulos do Nori Gestão.</p></div>
-        <div className="eco-plan-price"><p><strong>R$ 197</strong><span>/mês</span></p><span>15 dias grátis. A contratação é feita por você.</span><ManagementLink className="eco-button">Criar minha loja <Icon name="arrow" size={18} /></ManagementLink><a className="eco-plan-help" href={contact()} target="_blank" rel="noopener noreferrer">Ficou com dúvida? Fale com a gente ↗</a></div>
+        <div className="eco-plan-price"><ManagementLink className="eco-button">Criar minha loja <Icon name="arrow" size={18} /></ManagementLink><a className="eco-plan-help" href={contact()} target="_blank" rel="noopener noreferrer">Ficou com dúvida? Fale com a gente ↗</a></div>
       </section>
     </main>
     <footer className="eco-footer"><div><a className="eco-brand" href="/">Nori<span>Eco</span></a><p>Seu negócio conectado. Do balcão ao Amazonas.</p></div><nav aria-label="Rodapé institucional"><a href="https://www.manacahoje.com.br/" target="_blank" rel="noopener noreferrer">Marketplace</a><ManagementLink>Nori Gestão</ManagementLink><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos</Link><a href={contact()} target="_blank" rel="noopener noreferrer">Contato</a></nav><small>© {new Date().getFullYear()} NoriEco.</small></footer>
