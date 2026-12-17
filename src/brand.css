@@ -45,3 +45,17 @@ body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text
 .eco-site h1,.eco-site h2{letter-spacing:.005em}
 /* Cartão do PDV sem a coluna de preço */
 @media(min-width:951px){.hw-offer-card{grid-template-columns:210px minmax(0,1fr)}}
+
+/* Cartões Gestão / Catálogo / Marketplace: retângulos em zigue-zague (texto de um lado, ícone na ponta do outro) */
+@media(min-width:761px){
+  #solucoes .ecosystem-cards{grid-template-columns:minmax(0,1fr);max-width:1000px;margin-left:auto;margin-right:auto;gap:22px}
+  #solucoes .ecosystem-card{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"t art" "p art" "l art";column-gap:48px;align-content:center;padding:30px 44px;min-height:260px}
+  #solucoes .ecosystem-card:nth-child(even){grid-template-columns:320px minmax(0,1fr);grid-template-areas:"art t" "art p" "art l"}
+  #solucoes .ecosystem-card .ecosystem-illustration{grid-area:art;height:210px;margin:0;align-self:center}
+  #solucoes .ecosystem-card h3{grid-area:t;align-self:end;margin:0;font-size:24px}
+  #solucoes .ecosystem-card>p{grid-area:p;margin:14px 0 22px;max-width:480px;font-size:15px}
+  #solucoes .ecosystem-card .eco-product-link{grid-area:l;align-self:start;max-width:480px}
+  .ecosystem-connections{display:none}
+  #solucoes .ecosystem-panel{margin-top:34px}
+}
+@media(min-width:761px){#solucoes .ecosystem-card{padding:38px 44px;min-height:290px}#solucoes .ecosystem-card .ecosystem-illustration{height:190px}}
