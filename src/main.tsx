@@ -148,11 +148,8 @@ function App({publicSlug}:{publicSlug?:string|null}) {
       </a>
       <header className="header">
         <div className="header-inner">
-          <a className="brand" href="/" aria-label="NoriEco início">
-            <img src={`${import.meta.env.BASE_URL}nori-logo-official.png`} alt="" />
-            <strong>
-              Nori<span>Eco</span>
-            </strong>
+          <a className="brand brand-mascot" href="/" aria-label="Início">
+            <img src={`${import.meta.env.BASE_URL}mascote/cabeca-piscando-240.webp`} alt="" width="48" height="48" decoding="async" />
           </a>
           <ThemeToggle theme={theme} toggle={toggle}/>
           <ManagementLink className="header-login" ariaLabel="Acessar Nori Gestão">

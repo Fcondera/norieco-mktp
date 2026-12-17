@@ -2,7 +2,7 @@ import { HardwareOfferCard } from './hardware-shop';
 import { SolutionsEcosystem } from './solutions-ecosystem';
 import { BusinessSolutions } from './business-solutions';
 import { ManagementLink } from './management-link';
-import { HeroCarousel } from './hero-carousel';
+import { MascotHero } from './mascot-hero';
 import { useEffect } from 'react';
 import {useSiteTheme, ThemeToggle} from './site-theme';
 import { Link } from './lib/router';
@@ -17,7 +17,7 @@ export function Landing() {
   return <div className="eco-site eco-christmas" data-theme={theme}>
     <a className="skip-link" href="#eco-main">Pular para o conteúdo</a>
     <header className="eco-header">
-      <a className="eco-brand" href="/" aria-label="NoriEco início"><img src={`${import.meta.env.BASE_URL}nori-logo-official.png`} alt="" /><span>Nori<span>Eco</span></span></a>
+      <a className="eco-brand eco-brand-mascot" href="/" aria-label="Início"><img src={`${import.meta.env.BASE_URL}mascote/cabeca-piscando-240.webp`} alt="" width="48" height="48" decoding="async" /></a>
       <nav aria-label="Navegação institucional"><a href="#solucoes">Soluções</a><a href="#recursos">Recursos</a><a href="#segmentos">Para quem</a><a href="#como-funciona">Como começar</a><ManagementLink>Acessar gestão ↗</ManagementLink></nav>
       <div className="eco-header-actions">
         <ThemeToggle theme={theme} toggle={toggle}/>
@@ -25,7 +25,7 @@ export function Landing() {
       </div>
     </header>
     <main id="eco-main">
-      <div className="eco-season-hero"><HeroCarousel /></div>
+      <MascotHero />
       <section id="solucoes" className="eco-section eco-season-section">
         <div className="eco-section-intro"><h2>Seu negócio inteiro.<br />Tudo mais simples.</h2><p>Gerencie a operação, receba pedidos e apareça para novos clientes.</p></div>
         <SolutionsEcosystem />
@@ -38,7 +38,6 @@ export function Landing() {
       </section>
       <section className="eco-plan eco-season-section" aria-labelledby="eco-plan-title">
         <div className="eco-plan-copy"><h2 id="eco-plan-title">Mais controle.<br />Sem complicar.</h2><p>PDV, catálogo online e todos os módulos do Nori Gestão.</p></div>
-        <img className="eco-plan-mascot" src={`${import.meta.env.BASE_URL}mascote/apontando-560.webp`} alt="" width="190" height="238" loading="lazy" decoding="async" />
         <div className="eco-plan-price"><p><strong>R$ 197</strong><span>/mês</span></p><span>15 dias grátis. A contratação é feita por você.</span><ManagementLink className="eco-button">Criar minha loja <Icon name="arrow" size={18} /></ManagementLink><a className="eco-plan-help" href={contact()} target="_blank" rel="noopener noreferrer">Ficou com dúvida? Fale com a gente ↗</a></div>
       </section>
     </main>
