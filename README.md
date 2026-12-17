@@ -4,21 +4,14 @@ Fonte oficial: https://github.com/Fcondera/norieco-mktp
 
 Marketplace público do Amazonas em React/TypeScript/Vite, Node 24. Gestão/PDV e catálogos permanecem no repositório `vendapeixe`. Navegação e carrinho públicos; login ao comprar ou vender.
 
-## Campanha sazonal — Natal e Black Friday
+## Identidade visual
 
-A página institucional e o marketplace mantêm a identidade original em roxo,
-com enfeites de Natal sobrepostos: luzes decorativas e ícones vetoriais de árvores.
+A marca usa laranja e azul-petróleo (cores de botões em `src/brand.css`). A página
+institucional não tem mais enfeites de Natal nem faixa de Black Friday; o marketplace
+ainda mantém alguns enfeites de Natal (árvore em Categorias e saudação no rodapé).
 Os componentes de Halloween não são mais carregados pelas páginas. A preferência
-claro/escuro continua compartilhada, e as luzes respeitam movimento reduzido.
-
-A faixa de Black Friday aparece somente na página institucional. O marketplace
-começa diretamente nas categorias, com pesquisa pelo cabeçalho, sem o bloco de
-apresentação com texto, árvore e busca duplicada. A faixa usa fitas cruzadas
-amarelas e pretas com “BLACK FRIDAY” repetido, conforme a referência visual.
-As fitas são clicáveis e abrem o WhatsApp configurado para consultar condições;
-não anuncia percentual de desconto, prazo ou preço promocional novo. O texto e
-o contato ficam em `src/christmas-season.tsx`; a faixa não é inserida no checkout.
-Não há desligamento automático por data: remover/atualizar a campanha ao encerrá-la.
+claro/escuro continua compartilhada. O marketplace começa diretamente nas categorias,
+com pesquisa pelo cabeçalho.
 
 Estilos: `src/christmas-theme.css`, `src/christmas-details.css` e
 `src/marketplace-season.css`. Ilustração: `public/christmas/marketplace-scene.svg`.

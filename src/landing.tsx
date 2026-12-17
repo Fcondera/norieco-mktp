@@ -1,6 +1,5 @@
 import { HardwareOfferCard } from './hardware-shop';
 import { SolutionsEcosystem } from './solutions-ecosystem';
-import { BlackFridayBanner } from './christmas-season';
 import { ManagementLink } from './management-link';
 import { HeroCarousel } from './hero-carousel';
 import { useEffect } from 'react';
@@ -24,7 +23,6 @@ export function Landing() {
         <Link href="/marketplace" className="eco-button eco-small">Marketplace <Icon name="arrow" size={16} /></Link>
       </div>
     </header>
-    <BlackFridayBanner />
     <main id="eco-main">
       <div className="eco-season-hero"><HeroCarousel /></div>
       <section id="solucoes" className="eco-section eco-season-section">
