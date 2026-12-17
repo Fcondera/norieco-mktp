@@ -170,3 +170,17 @@
 @media(max-width:1100px){.bs-segments{grid-template-columns:repeat(2,minmax(0,1fr))}.bs-ai-card{grid-column:span 6}.bs-fiscal-card{grid-column:span 6;display:grid;grid-template-columns:200px 1fr;column-gap:22px;align-items:center}.bs-fiscal-card .bs-receipt-wrap{grid-row:span 4}.bs-feature{grid-column:span 3}}
 @media(max-width:760px){.bs-section{padding-top:48px}.bs-bento{grid-template-columns:minmax(0,1fr)}.bs-ai-card,.bs-fiscal-card,.bs-feature{grid-column:auto}.bs-ai-card{flex-direction:column;padding:22px}.bs-chat{flex:none;width:100%;min-height:0}.bs-fiscal-card{display:flex}.bs-segments{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.bs-section *{animation:none!important;transition:none!important}.bs-reveal{opacity:1;transform:none}.steam{opacity:.4}.bs-stamp,.bs-msg,.bs-chips i,.bs-ok,.bs-trend-dot,.bs-pdv-row,.bs-pdv-total em{opacity:1}.bs-scan,.bs-toast{display:none}.bs-trend{stroke-dashoffset:0}}
+
+/* Mascote */
+.bs-orb{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--bs-a);background:var(--eco-panel)}
+.bs-mascot-head{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--sa);box-shadow:0 10px 24px color-mix(in srgb,var(--sa) 30%,transparent);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bs-segment-other:hover .bs-mascot-head{transform:scale(1.1) rotate(-4deg)}
+.bs-banner{max-width:1144px;margin:56px auto 24px;padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.bs-banner-copy{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding-left:48px}
+.bs-banner h2{font-size:clamp(34px,4vw,52px);letter-spacing:-1.6px;line-height:1.08;margin:4px 0 0}
+.bs-banner-copy>p{font-size:15px;line-height:1.75;max-width:400px;margin:0}
+.bs-banner-art{display:block;border-radius:26px;overflow:hidden;border:1px solid var(--border);box-shadow:0 24px 50px color-mix(in srgb,black 26%,transparent);margin-right:48px;transform:rotate(1.2deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bs-banner:hover .bs-banner-art{transform:rotate(0) scale(1.015)}
+.bs-banner-art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:1100px){.bs-banner{margin-left:26px;margin-right:26px}.bs-banner-copy{padding-left:0}.bs-banner-art{margin-right:0}}
+@media(max-width:760px){.bs-banner{grid-template-columns:minmax(0,1fr);gap:24px}.bs-banner-art{order:-1;transform:none}.bs-banner-copy{align-items:flex-start}}

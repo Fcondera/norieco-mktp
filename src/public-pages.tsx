@@ -282,6 +282,7 @@ export function CartPage() {
   if (!cart.length)
     return (
       <Empty title="Seu carrinho está vazio">
+        <img className="empty-mascot" src={`${import.meta.env.BASE_URL}mascote/andando-360.webp`} alt="" width="120" height="150" loading="lazy" />
         <Link href="/">Encontre uma loja para começar.</Link>
       </Empty>
     );

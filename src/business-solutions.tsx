@@ -14,10 +14,6 @@ const vars = (o: Record<string, string>) => o as CSSProperties;
 
 /* ───────────── Mini-telas dos recursos (decorativas) ───────────── */
 
-function Sparkle({ size = 18 }: { size?: number }) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path className="f-a" d="M12 1.500c.9 5.600 3.400 8.100 9 9-5.600.9-8.100 3.400-9 9-.9-5.600-3.400-8.100-9-9 5.600-.9 8.100-3.400 9-9z" /><path className="f-b" d="M19.500 15.500c.3 2 1.100 2.800 3 3.100-1.900.3-2.700 1.100-3 3.100-.3-2-1.100-2.800-3-3.100 1.900-.3 2.700-1.100 3-3.100z" /></svg>;
-}
-
 function AiMock() {
   return <div className="bs-mock bs-chat" aria-hidden="true">
     <div className="bs-msg bs-me">
@@ -25,7 +21,7 @@ function AiMock() {
       <span className="bs-bubble">Cadastra tudo em unidade</span>
     </div>
     <div className="bs-msg bs-ai">
-      <span className="bs-orb"><Sparkle /></span>
+      <img className="bs-orb" src={`${import.meta.env.BASE_URL}mascote/cabeca-piscando-240.webp`} alt="" width="34" height="34" loading="lazy" decoding="async" />
       <div className="bs-bubble">
         <b>Li 12 itens na nota.</b>
         <span className="bs-chips"><i>Arroz 5 kg</i><i>Feijão</i><i>Óleo</i><i>+9</i></span>
@@ -170,11 +166,6 @@ const Court = () => <svg viewBox="0 0 120 110" aria-hidden="true">
   <g className="ballx"><g className="bally"><circle className="f-a" cx="18" cy="59" r="6" /><path className="s-d" d="M12.500 57q5.500 3 11 0" strokeWidth="1.500" fill="none" /></g></g>
 </svg>;
 
-const Puzzle = () => <svg viewBox="0 0 120 110" aria-hidden="true">
-  <circle className="dash spin s-a" cx="60" cy="56" r="40" fill="none" strokeWidth="3" strokeDasharray="4 9" strokeLinecap="round" />
-  <path className="f-a" d="M54 36h12v14h14v12H66v14H54V62H40V50h14z" />
-</svg>;
-
 /* ───────────── Dados ───────────── */
 
 const segments: { cls: string; art: ReactNode; title: string; text: string; tags: string[] }[] = [
@@ -276,12 +267,25 @@ export function BusinessSolutions() {
           <span className="bs-segment-link">Quero para meu negócio<span aria-hidden="true">→</span></span>
         </a>)}
         <a className="bs-segment bs-spot bs-reveal bs-segment-other s8" href={wa('o Nori Gestão para o meu negócio')} target="_blank" rel="noopener noreferrer">
-          <div className="bs-art"><Puzzle /></div>
+          <div className="bs-art"><img className="bs-mascot-head" src={`${import.meta.env.BASE_URL}mascote/cabeca-curiosa-320.webp`} alt="" width="104" height="104" loading="lazy" decoding="async" /></div>
           <h3>Seu negócio não está aqui?</h3>
           <p>Conte o que você faz. A gente mostra como o Nori Gestão se encaixa.</p>
           <span className="bs-segment-link">Falar com a equipe<span aria-hidden="true">→</span></span>
         </a>
       </div>
+    </section>
+
+    <section className="bs-banner bs-reveal" aria-labelledby="bs-banner-title">
+      <div className="bs-banner-copy">
+        <span className="bs-status bs-status-ok">Feito no Amazonas</span>
+        <h2 id="bs-banner-title">Do balcão<br />ao Amazonas.</h2>
+        <p>Do comércio da esquina ao negócio ribeirinho: o Nori Gestão foi pensado para a realidade de quem vende por aqui, com a sua cidade em primeiro lugar.</p>
+        <a className="eco-button" href={wa('o Nori Gestão')} target="_blank" rel="noopener noreferrer">Falar com a equipe</a>
+      </div>
+      <picture className="bs-banner-art">
+        <source media="(max-width: 760px)" srcSet={`${import.meta.env.BASE_URL}mascote/arara-vila-720.webp`} />
+        <img src={`${import.meta.env.BASE_URL}mascote/arara-vila-1200.webp`} width="1200" height="800" loading="lazy" decoding="async" alt="Arara, a mascote da Nori, com capacete e capa, sobrevoando uma vila ribeirinha às margens de um rio na Amazônia" />
+      </picture>
     </section>
   </div>;
 }

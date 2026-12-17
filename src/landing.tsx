@@ -38,6 +38,7 @@ export function Landing() {
       </section>
       <section className="eco-plan eco-season-section" aria-labelledby="eco-plan-title">
         <div className="eco-plan-copy"><h2 id="eco-plan-title">Mais controle.<br />Sem complicar.</h2><p>PDV, catálogo online e todos os módulos do Nori Gestão.</p></div>
+        <img className="eco-plan-mascot" src={`${import.meta.env.BASE_URL}mascote/apontando-560.webp`} alt="" width="190" height="238" loading="lazy" decoding="async" />
         <div className="eco-plan-price"><p><strong>R$ 197</strong><span>/mês</span></p><span>15 dias grátis. A contratação é feita por você.</span><ManagementLink className="eco-button">Criar minha loja <Icon name="arrow" size={18} /></ManagementLink><a className="eco-plan-help" href={contact()} target="_blank" rel="noopener noreferrer">Ficou com dúvida? Fale com a gente ↗</a></div>
       </section>
     </main>

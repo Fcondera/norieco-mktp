@@ -9,3 +9,8 @@
 .marketplace-site .header .header-inner{display:flex;align-items:center;gap:12px}
 .marketplace-site .header .brand{margin-right:auto}
 .marketplace-site .header .brand strong span{color:var(--brand-orange)}
+/* Mascote em outros pontos do site */
+.eco-plan{position:relative}
+.eco-plan-mascot{position:absolute;right:40px;bottom:0;width:190px;height:auto;border-radius:20px 20px 0 0;object-fit:cover;filter:drop-shadow(0 14px 22px #0004);pointer-events:none;transform:translateY(-12px)}
+@media(max-width:1000px){.eco-plan-mascot{display:none}}
+.empty-mascot{display:block;width:120px;height:auto;margin:0 auto 14px;border-radius:20px;box-shadow:0 10px 24px #0003}
