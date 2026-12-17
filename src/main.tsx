@@ -22,6 +22,7 @@ import "./christmas-theme.css";
 import "./marketplace-season.css";
 import "./category-tiles.css";
 import "./christmas-details.css";
+import "./brand.css";
 function Site() {
   const path = useLocation().split("?")[0];
   const storeSlug = publicStoreSlug(path);

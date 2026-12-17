@@ -3,7 +3,7 @@
   color: #20242d;
   background: #fff;
   font-synthesis: none;
-  --purple: #7035ba;
+  --purple: #0e5566;
   --muted: #68717f;
   --border: #e8eaf0;
   --light: #f8f9fc;
@@ -48,7 +48,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #a984db;
+  outline: 3px solid #86c8d9;
   outline-offset: 3px;
 }
 h1,
@@ -225,15 +225,15 @@ main:focus {
   color: white;
 }
 .primary:hover:not(:disabled) {
-  background: #5a279a;
+  background: #2a8197;
 }
 .secondary {
   background: white;
-  border-color: #dfd7ec;
-  color: #5d2c96;
+  border-color: #d8e7eb;
+  color: #2f7f93;
 }
 .secondary:hover {
-  background: #faf7fe;
+  background: #f4fafb;
 }
 .cart-top {
   position: relative;
@@ -349,15 +349,15 @@ main:focus {
   color: var(--purple);
 }
 .categories button:nth-child(3n) svg {
-  color: #bb3e85;
+  color: #bb703e;
 }
 .categories button:nth-child(4n) svg {
   color: #168b9a;
 }
 .categories button.selected {
-  background: #f5effc;
-  border-color: #cbb5e7;
-  color: #6834a5;
+  background: #eff9fc;
+  border-color: #b6dce6;
+  color: #378da2;
 }
 .home-section {
   padding: 36px 0 8px;
@@ -540,9 +540,9 @@ main:focus {
   margin-top: 16px;
 }
 .notice {
-  background: #f4f0fa;
-  border: 1px solid #e4d9f1;
-  color: #60378b;
+  background: #f0f8fa;
+  border: 1px solid #daecf0;
+  color: #397989;
   border-radius: 12px;
   padding: 16px;
   margin: 16px 0;
@@ -746,7 +746,7 @@ main:focus {
 .dialog-backdrop {
   position: fixed;
   inset: 0;
-  background: #15132166;
+  background: #131e2166;
   z-index: 80;
   display: flex;
   align-items: center;
@@ -840,7 +840,7 @@ main:focus {
   z-index: 40;
   padding: 16px 20px;
   border-radius: 14px;
-  box-shadow: 0 6px 24px #4d2d8033;
+  box-shadow: 0 6px 24px #2f6e7e33;
   font-size: 14px;
 }
 .floating-cart strong {
@@ -895,7 +895,7 @@ main:focus {
   background: white;
 }
 .account-nav .active {
-  background: #f4effb;
+  background: #eef8fa;
   color: var(--purple);
 }
 .account-nav button {
@@ -903,8 +903,8 @@ main:focus {
 }
 .status {
   display: inline-block;
-  background: #f3eff8;
-  color: #65398d;
+  background: #eff6f8;
+  color: #3b7b8b;
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -954,9 +954,9 @@ main:focus {
   white-space: nowrap;
 }
 .tabs .active {
-  background: #f3edf9;
+  background: #edf6f9;
   color: var(--purple);
-  border-color: #d9c5ed;
+  border-color: #c6e4ec;
 }
 .business-dashboard h2 {
   font-size: 23px;

@@ -1,0 +1,7 @@
+/* NoriEco — marca: laranja e azul-petróleo. Carregado por último para valer sobre os temas anteriores. */
+:root{--brand-orange:#f97316;--brand-orange-hover:#fb8a3c;--brand-petrol:#0e5566;--brand-petrol-dark:#082a33}
+.eco-christmas .eco-button,.eco-carousel .eco-button{background:var(--brand-orange);color:var(--brand-petrol-dark)}
+.eco-christmas .eco-button:hover,.eco-carousel .eco-button:hover{background:var(--brand-orange-hover)}
+/* Botões principais do marketplace e das áreas internas: laranja da marca */
+.primary{background:var(--brand-orange);color:var(--brand-petrol-dark)}
+.primary:hover:not(:disabled){background:var(--brand-orange-hover)}

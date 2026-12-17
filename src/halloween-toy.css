@@ -1,7 +1,7 @@
 .halloween-toy{position:relative;display:block;flex:0 0 220px;width:220px;height:184px;padding:0;border:0;border-radius:20px;background:transparent;color:inherit;cursor:pointer;isolation:isolate;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.halloween-toy:focus-visible{outline:2px solid #b983f5;outline-offset:4px}
+.halloween-toy:focus-visible{outline:2px solid #86dcf2;outline-offset:4px}
 .halloween-toy img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
-.halloween-toy-shadow{position:absolute;bottom:5px;left:20%;width:70%;height:16px;background:radial-gradient(ellipse,#7c399d55,transparent 70%);filter:blur(4px)}
+.halloween-toy-shadow{position:absolute;bottom:5px;left:20%;width:70%;height:16px;background:radial-gradient(ellipse,#3b889b55,transparent 70%);filter:blur(4px)}
 .halloween-toy-coffin{position:absolute;width:174px;height:174px;left:-4px;bottom:9px;perspective:550px}
 .halloween-toy-coffin img{position:absolute;inset:0}
 .halloween-toy-interior{opacity:0;transition:opacity .18s .24s}
