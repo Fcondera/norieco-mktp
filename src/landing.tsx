@@ -1,5 +1,6 @@
 import { HardwareOfferCard } from './hardware-shop';
 import { SolutionsEcosystem } from './solutions-ecosystem';
+import { BusinessSolutions } from './business-solutions';
 import { ManagementLink } from './management-link';
 import { HeroCarousel } from './hero-carousel';
 import { useEffect } from 'react';
@@ -17,7 +18,7 @@ export function Landing() {
     <a className="skip-link" href="#eco-main">Pular para o conteúdo</a>
     <header className="eco-header">
       <a className="eco-brand" href="/" aria-label="NoriEco início"><img src={`${import.meta.env.BASE_URL}nori-logo-official.png`} alt="" /><span>Nori<span>Eco</span></span></a>
-      <nav aria-label="Navegação institucional"><a href="#solucoes">Soluções</a><a href="#como-funciona">Como começar</a><ManagementLink>Acessar gestão ↗</ManagementLink></nav>
+      <nav aria-label="Navegação institucional"><a href="#solucoes">Soluções</a><a href="#recursos">Recursos</a><a href="#segmentos">Para quem</a><a href="#como-funciona">Como começar</a><ManagementLink>Acessar gestão ↗</ManagementLink></nav>
       <div className="eco-header-actions">
         <ThemeToggle theme={theme} toggle={toggle}/>
         <a href="https://www.manacahoje.com.br/" target="_blank" rel="noopener noreferrer" className="eco-button eco-small">Marketplace <Icon name="arrow" size={16} /></a>
@@ -29,6 +30,7 @@ export function Landing() {
         <div className="eco-section-intro"><h2>Seu negócio inteiro.<br />Tudo mais simples.</h2><p>Gerencie a operação, receba pedidos e apareça para novos clientes.</p></div>
         <SolutionsEcosystem />
       </section>
+      <BusinessSolutions />
       <HardwareOfferCard />
       <section id="como-funciona" className="eco-business eco-season-section">
         <div><h2>Crie sua loja.<br />Conheça na prática.</h2><p>Entre no Nori Gestão, cadastre seus produtos e compartilhe seu catálogo. Teste por 15 dias, sem cartão para começar.</p><ManagementLink className="eco-button">Começar meu teste grátis <Icon name="arrow" size={18} /></ManagementLink></div>
