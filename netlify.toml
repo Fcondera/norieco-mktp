@@ -17,6 +17,12 @@
   to = "/reset-legacy-worker.js"
   status = 200
   force = true
+# Senhor Batata uses the Rails storefront on Lambda.
+[[redirects]]
+  from = "/senhor-batata-goumert"
+  to = "https://d1bag5sx6n7bv2.cloudfront.net/"
+  status = 302
+  force = true
 # Public catalogs reuse the shared Flutter build, with HTTP 200 (no redirect).
 # Keep every platform root route on the React site before matching store slugs.
 [[redirects]]
